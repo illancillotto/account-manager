@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  fuzzer:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+    environment:
+      - RUST_BACKTRACE=1
+    command: bash -c "cd src-tauri && cargo fuzz run target_crypto"
+    security_opt:
+      - seccomp:unconfined # Required for some sanitizers and fuzzing tools
